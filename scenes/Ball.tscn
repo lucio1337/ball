@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dgvfd5xx7bf36"]
+
+[ext_resource type="Script" uid="uid://ci6id7delvbfw" path="res://scripts/Ball.gd" id="1_d73vv"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_d73vv"]
+friction = 0.8
+bounce = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ja1hk"]
+albedo_color = Color(0.21568628, 0.48235294, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_ul5l2"]
+material = SubResource("StandardMaterial3D_ja1hk")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_d73vv"]
+
+[node name="Ball" type="RigidBody3D" unique_id=1101477527]
+physics_material_override = SubResource("PhysicsMaterial_d73vv")
+linear_damp = 0.5
+angular_damp = 0.5
+script = ExtResource("1_d73vv")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=907223436]
+mesh = SubResource("SphereMesh_ul5l2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=824785387]
+shape = SubResource("SphereShape3D_d73vv")

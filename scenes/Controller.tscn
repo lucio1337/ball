@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://blphwf3v8r653"]
+
+[ext_resource type="Script" uid="uid://dn6fsq63jb1cf" path="res://scripts/Controller.gd" id="1_m0puu"]
+
+[node name="Controller" type="Control" unique_id=698642757]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_m0puu")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=267149018]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer" unique_id=1226404385]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 28
+text = "Podaj IP komputera:"
+horizontal_alignment = 1
+
+[node name="IPField" type="LineEdit" parent="VBoxContainer" unique_id=1521132705]
+custom_minimum_size = Vector2(300, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+placeholder_text = "np. 192.168.1.10"
+alignment = 1
+
+[node name="ConnectButton" type="Button" parent="VBoxContainer" unique_id=1056895999]
+custom_minimum_size = Vector2(300, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Połącz"
+
+[node name="CalibrateButton" type="Button" parent="VBoxContainer" unique_id=1674902014]
+visible = false
+custom_minimum_size = Vector2(300, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Kalibruj"
+
+[node name="StatusLabel" type="Label" parent="VBoxContainer" unique_id=1139347732]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 22
+autowrap_mode = 2
+
+[connection signal="pressed" from="VBoxContainer/ConnectButton" to="." method="_on_connect_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/CalibrateButton" to="." method="_on_calibrate_button_pressed"]
